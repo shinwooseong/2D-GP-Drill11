@@ -9,6 +9,10 @@ from grass import Grass
 from ball import Ball
 from zombie import Zombie
 
+
+
+
+
 boy = None
 
 def handle_events():
@@ -46,7 +50,7 @@ def init():
     game_world.add_collision_pairs('boy:ball', boy, None)
     for ball in balls:
         game_world.add_collision_pairs('boy:ball', None, ball)
-
+        game_world.add_collision_pairs('zombies:ball', None, ball)
 
 
 def update():
