@@ -39,7 +39,8 @@ class Zombie:
 
     def get_bb(self):
         half_size = self.size / 2 # 좀비 작아지면 충돌범위 작아져야해..
-        return self.x - half_size, self.y - half_size, self.x + half_size, self.y + half_size
+        return self.x - half_size, self.y - half_size , self.x + half_size, self.y + half_size
+
 
     def update(self):
         self.frame = (self.frame + FRAMES_PER_ACTION * ACTION_PER_TIME * game_framework.frame_time) % FRAMES_PER_ACTION
@@ -57,6 +58,8 @@ class Zombie:
             Zombie.images['Walk'][int(self.frame)].composite_draw(0, 'h', self.x, self.y, self.size, self.size)
         else:
             Zombie.images['Walk'][int(self.frame)].draw(self.x, self.y, self.size, self.size)
+
+
         draw_rectangle(*self.get_bb())
 
     def handle_collision(self, group, other):
@@ -65,6 +68,7 @@ class Zombie:
                 self.hit_count += 1
 
                 if self.hit_count == 1:
+                    self.y -= self.size // 4 # 좀비가 작아질 때 공중에 뜨니까 바닥에 붙게 만들기!
                     self.size = self.size // 2
                 elif self.hit_count == 2:
                     game_world.remove_object(self)
