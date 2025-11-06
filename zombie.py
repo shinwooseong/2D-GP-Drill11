@@ -67,9 +67,17 @@ class Zombie:
             if not other.stopped: # !날아가는 공에만
                 self.hit_count += 1
 
+                # 면적 절반 코드
+                #if self.hit_count == 1:
+                #    new_size = int(self.size / math.sqrt(2))
+                #    self.y -= (self.size - new_size) // 2
+                #    self.size = new_size
+                #elif self.hit_count == 2:
+                #    game_world.remove_object(self)
+
+                # 길이 절반
                 if self.hit_count == 1:
-                    new_size = int(self.size / math.sqrt(2))
-                    self.y -= (self.size - new_size) // 2
-                    self.size = new_size
+                    self.y -= self.size // 4 # 좀비가 작아질 때 공중에 뜨니까 바닥에 붙게 만들기!
+                    self.size = self.size // 2
                 elif self.hit_count == 2:
                     game_world.remove_object(self)
