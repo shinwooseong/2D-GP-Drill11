@@ -188,6 +188,8 @@ class Boy:
     def handle_collision(self,group, other):
         if group == 'boy:ball':
             self.ball_count += 1
+        elif group == 'boy:zombies':
+            quit(0)
             #game_world.remove_object(other) <- 이 방식 권장하지 않음.ball의 운명을 소년이 없애는 것임.
             # 대신에 공 자신이 소멸되도록 해야함.
 
