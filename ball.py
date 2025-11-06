@@ -36,6 +36,9 @@ class Ball:
     def handle_collision(self, group, other):
         if group == 'boy:ball':
             game_world.remove_object(self)
+        elif group == 'zombies:ball':
+            if not self.stopped: # 날아가는 공일때만 좀비맞았을 떄 제거하기!
+                 game_world.remove_object(self)
 
 
 
