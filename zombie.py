@@ -68,7 +68,8 @@ class Zombie:
                 self.hit_count += 1
 
                 if self.hit_count == 1:
-                    self.y -= self.size // 4 # 좀비가 작아질 때 공중에 뜨니까 바닥에 붙게 만들기!
-                    self.size = self.size // 2
+                    new_size = int(self.size / math.sqrt(2))
+                    self.y -= (self.size - new_size) // 2
+                    self.size = new_size
                 elif self.hit_count == 2:
                     game_world.remove_object(self)
