@@ -33,6 +33,8 @@ class Zombie:
         self.load_images()
         self.frame = random.randint(0, 9)
         self.dir = random.choice([-1,1])
+        self.size = 300 # 좀비 크기 조절용 변수
+        self.hit_count = 0 # 1번 맞으면 절반감소, 2번 맞으면 제거
 
 
     def get_bb(self):
