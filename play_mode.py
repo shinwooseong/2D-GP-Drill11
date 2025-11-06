@@ -48,6 +48,11 @@ def init():
 
     #충돌 검사가 필요한 페어를 등록
     game_world.add_collision_pairs('boy:ball', boy, None)
+    for zombie in zombies:
+        game_world.add_collision_pairs('zombies:ball', zombie, None)
+        game_world.add_collision_pairs('boy:zombies', boy, None)
+        game_world.add_collision_pairs('boy:zombies', None, zombies)
+
     for ball in balls:
         game_world.add_collision_pairs('boy:ball', None, ball)
         game_world.add_collision_pairs('zombies:ball', None, ball)
