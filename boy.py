@@ -181,6 +181,7 @@ class Boy:
             game_world.add_object(ball, 1)
             game_world.add_collision_pairs('grass:ball', None, ball)
             game_world.add_collision_pairs('boy:ball', None, ball)
+            game_world.add_collision_pairs('zombies:ball', None, ball)
 
     def get_bb(self):
         return self.x - 25, self.y - 35, self.x + 20, self.y + 40
