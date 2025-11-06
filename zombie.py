@@ -39,7 +39,7 @@ class Zombie:
 
     def get_bb(self):
         half_size = self.size / 2 # 좀비 작아지면 충돌범위 작아져야해..
-        return self.x - 100, self.y - 100, self.x + 100, self.y + 100
+        return self.x - half_size, self.y - half_size, self.x + half_size, self.y + half_size
 
     def update(self):
         self.frame = (self.frame + FRAMES_PER_ACTION * ACTION_PER_TIME * game_framework.frame_time) % FRAMES_PER_ACTION
